@@ -1,5 +1,5 @@
-const CACHE='bali-honeymoon-v84';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./couple-sync.js'];
+const CACHE='bali-honeymoon-v85';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./couple-sync.js','./couple-sync.js?v=85'];
 const MAP_LIBS=['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE);await Promise.allSettled(MAP_LIBS.map(async url=>{const response=await fetch(url,{mode:'cors'});if(response.ok)await cache.put(url,response)}))})());self.skipWaiting()});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('bali-honeymoon-')&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})())});
